@@ -57,6 +57,11 @@ describe('fieldElements', () => {
     const blue = fe.starts.find((s) => s.alliance === 'blue');
     near(blue.x, 1.5688); near(blue.yawDeg, 180);
   });
+  it('leest pollen-beginposities: 4 FLOWER-stapels van 4 + losse ballen', () => {
+    assert.equal(fe.pollen.reduce((a, b) => a + b.count, 0), 40);
+    assert.equal(fe.pollen.filter((b) => b.count === 4).length, 4);
+    for (const f of fe.flowers) assert.ok(fe.pollen.some((b) => b.count === 4 && Math.hypot(b.x - f.x, b.y - f.y) < 0.01));
+  });
   it('HIVE-paalvoeten gekleurd naar dichtstbijzijnde HIVE (rood x<0, blauw x>0)', () => {
     for (const p of fe.posts) assert.equal(p.alliance, p.x < 0 ? 'red' : 'blue');
   });
