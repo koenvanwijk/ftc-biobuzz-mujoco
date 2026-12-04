@@ -157,6 +157,15 @@ export class RoutePlot {
         ctx.strokeStyle = '#f0f'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(qx, qy, Math.max(3, (f.r / (2 * range)) * plot), 0, Math.PI * 2); ctx.stroke();
       }
+      for (const b of fe.pollen) {
+        const [qx, qy] = sp(b.x, b.y);
+        ctx.fillStyle = '#fd1'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(qx, qy, Math.max(3, (0.03556 / (2 * range)) * plot), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (b.count > 1) {
+          ctx.fillStyle = '#000'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(b.count), qx, qy + 0.5);
+        }
+      }
       for (const st of fe.starts) {
         const [qx, qy] = sp(st.x, st.y);
         const k = plot / (2 * range);

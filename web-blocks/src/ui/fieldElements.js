@@ -25,7 +25,8 @@ const attr = (tag, name) => {
 /**
  * @param {string} xml scene-XML
  * @returns {{starts:{alliance:string,x:number,y:number,yawDeg:number,hx:number,hy:number}[],
- *   flowers:{name:string,x:number,y:number,r:number}[], posts:{name:string,x:number,y:number,r:number,alliance:string|null}[]}}
+ *   flowers:{name:string,x:number,y:number,r:number}[], posts:{name:string,x:number,y:number,r:number,alliance:string|null}[],
+ *   pollen:{x:number,y:number,count:number}[]}}
  */
 export function parseFieldElements(xml) {
   const flowers = [];
@@ -55,6 +56,15 @@ export function parseFieldElements(xml) {
     }
     p.alliance = best;
   }
+  // Pollen-ballen op hun beginpositie, gegroepeerd per (x,y): een FLOWER-stapel heeft er 4.
+  const pollenByXy = new Map();
+  for (const m of xml.matchAll(/<body\s[^>]*name="pollen_\d+"[^>]*>/g)) {
+    const [x, y] = nums(attr(m[0], 'pos'));
+    const key = `${x.toFixed(3)},${y.toFixed(3)}`;
+    const e = pollenByXy.get(key);
+    if (e) e.count++; else pollenByXy.set(key, { x, y, count: 1 });
+  }
+  const pollen = [...pollenByXy.values()];
   const starts = [];
   const rb = xml.match(/<body\s[^>]*name="robot"[^>]*>[\s\S]*?<geom\s[^>]*name="bumper"[^>]*>/);
   if (rb) {
@@ -69,5 +79,5 @@ export function parseFieldElements(xml) {
     // Andere alliantie: puntsymmetrisch gespiegeld (zoals LOADING ZONEs/FLOWERs in de scene).
     starts.push({ alliance: alliance === 'red' ? 'blue' : 'red', x: -x, y: -y, yawDeg: yawDeg + 180, hx, hy });
   }
-  return { starts, flowers, posts };
+  return { starts, flowers, posts, pollen };
 }
