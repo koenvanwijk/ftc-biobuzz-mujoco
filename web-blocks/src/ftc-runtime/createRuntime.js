@@ -150,6 +150,7 @@ export function createRuntime(simConfig, hooks = {}) {
     bno055imuParametersAccess,
     imuParametersAccess,
     revHubOrientationOnRobotAccess,
+    rev9AxisImuOrientationOnRobotAccess: revHubOrientationOnRobotAccess,
     miscAccess,
     elapsedTimeAccess,
     colorAccess,

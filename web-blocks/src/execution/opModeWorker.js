@@ -2154,6 +2154,12 @@ function bindSimulatedSensors(interp, globalObject) {
     create3(a, b, c) {
       return { __type: 'RevHubOrientationOnRobot', zyx: [a, b, c] };
     },
+    zyxOrientation(z, y, x) {
+      return { __type: 'YawPitchRollAngles', z, y, x };
+    },
+    xyzOrientation(x, y, z) {
+      return { __type: 'YawPitchRollAngles', x, y, z };
+    },
   };
 
   // For evalIfTruthy native eval
@@ -2170,6 +2176,7 @@ function bindSimulatedSensors(interp, globalObject) {
   self.imuParametersAccess = paramsNative;
   self.bno055imuParametersAccess = paramsNative;
   self.revHubOrientationOnRobotAccess = revNative;
+  self.rev9AxisImuOrientationOnRobotAccess = revNative;
   self.yawPitchRollAnglesAccess = {
     getYaw(o, u) {
       const RAD2DEG = 180 / Math.PI;
@@ -2207,6 +2214,7 @@ function bindSimulatedSensors(interp, globalObject) {
   interp.setProperty(globalObject, 'bno055imuParametersAccess', wrapNativeAccess(interp, paramsNative));
   interp.setProperty(globalObject, 'imuParametersAccess', wrapNativeAccess(interp, paramsNative));
   interp.setProperty(globalObject, 'revHubOrientationOnRobotAccess', wrapNativeAccess(interp, revNative));
+  interp.setProperty(globalObject, 'rev9AxisImuOrientationOnRobotAccess', wrapNativeAccess(interp, revNative));
 
   interp.setProperty(
     globalObject,
