@@ -103,6 +103,9 @@ self.onmessage = (ev) => {
     case 'gamepads':
       gamepadState = msg.gamepads || gamepadState;
       break;
+    case 'resetYaw':
+      imuYawOffsetRad = (sensorState.imuAsIMU || {}).yawRad || 0;
+      break;
     default:
       break;
   }
@@ -860,8 +863,11 @@ function isAngleRadians(angleUnit) {
   return u === 'RADIANS' || u === 'RADIAN';
 }
 
+// Gedeeld met de Reset yaw-knop in de host (bericht 'resetYaw').
+let imuYawOffsetRad = 0;
+
 function createImuPseudo(interp) {
-  let yawOffsetRad = 0;
+  imuYawOffsetRad = 0;
   const raw = () =>
     sensorState.imuAsIMU || {
       yawRad: 0,
@@ -871,7 +877,7 @@ function createImuPseudo(interp) {
       wy: 0,
       wz: 0,
     };
-  const yawRad = () => raw().yawRad - yawOffsetRad;
+  const yawRad = () => raw().yawRad - imuYawOffsetRad;
   const RAD2DEG = 180 / Math.PI;
 
   const obj = interp.nativeToPseudo({});
@@ -936,7 +942,7 @@ function createImuPseudo(interp) {
     });
   });
   setNative('resetYaw', () => {
-    yawOffsetRad = raw().yawRad;
+    imuYawOffsetRad = raw().yawRad;
   });
   return obj;
 }

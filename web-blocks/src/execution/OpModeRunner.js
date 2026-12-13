@@ -96,6 +96,10 @@ export class OpModeRunner {
     this._worker?.postMessage({ type: 'debug', cmd: 'breakpoints', ids: ids || [] });
   }
 
+  resetYaw() {
+    this._worker?.postMessage({ type: 'resetYaw' });
+  }
+
   start() {
     this._worker?.postMessage({ type: 'start' });
     this._phase = 'RUN';
