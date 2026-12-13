@@ -878,6 +878,10 @@ function wireUi() {
   };
 
   $('btnReset').onclick = resetSimulation;
+  $('btnResetYaw').onclick = () => {
+    runner.resetYaw();
+    log('Yaw gereset');
+  };
 
   $('btnInit').onclick = async () => {
     try {
